@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarantíaLista · Beta local</title>
+  <meta name="description" content="Crea un expediente local de garantía con fotos, fechas, serie y huella de integridad.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="shell">
+      <a class="logo" href="/"><span class="logo-mark">GL</span><span>GarantíaLista</span></a>
+      <nav class="nav" aria-label="Producto">
+        <a href="/">Inicio</a>
+        <a href="#exportar">Exportar</a>
+        <button class="btn small secondary" id="import-backup-btn" type="button">Importar copia</button>
+        <input id="import-backup-input" type="file" accept="application/json" hidden>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="app-hero no-print">
+      <div class="eyebrow">Beta local · sin cuenta</div>
+      <h1>Expediente de garantía</h1>
+      <p class="muted">Los datos se guardan en este navegador. Exporta una copia antes de limpiar el historial o cambiar de dispositivo.</p>
+    </section>
+
+    <div class="app-layout">
+      <aside class="sidebar no-print">
+        <section class="card">
+          <h3>Resumen</h3>
+          <div class="metric-grid">
+            <div class="metric"><strong id="metric-cases">0</strong><span>expedientes</span></div>
+            <div class="metric"><strong id="metric-critical">0</strong><span>huecos críticos</span></div>
+            <div class="metric"><strong id="metric-warranty">—</strong><span>días de garantía</span></div>
+            <div class="metric"><strong id="metric-deadline">—</strong><span>días para reclamar</span></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="step-title"><div><h3>Expedientes</h3><p>Guardados solo aquí.</p></div></div>
+          <div class="case-list" id="case-list"></div>
+          <button class="btn small" id="new-case" type="button">Nuevo expediente</button>
+        </section>
+        <section class="card">
+          <h3>Copia de seguridad</h3>
+          <p>Descarga un JSON con tus expedientes para moverlos a otro navegador.</p>
+          <div class="action-bar" style="margin-top:14px">
+            <button class="btn small secondary" id="download-backup" type="button">Descargar copia</button>
+            <button class="btn small danger" id="wipe-data" type="button">Borrar todo</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="panel">
+        <article class="step-card">
+          <div class="step-title">
+            <div><h2>1. Equipo e instalación</h2><p>Usa referencias internas cuando no necesites datos personales del cliente.</p></div>
+            <span class="badge" id="case-code">Sin expediente</span>
+          </div>
+          <div class="form-grid" id="installation-form">
+            <label>Empresa instaladora<input data-field="installer" autocomplete="organization" placeholder="Instalaciones Ejemplo S.L."></label>
+            <label>Técnico / responsable<input data-field="technician" autocomplete="name" placeholder="Nombre o iniciales"></label>
+            <label>Referencia de cliente<input data-field="customerRef" placeholder="Cliente 1042 / obra / contrato"></label>
+            <label>Ubicación de la instalación<input data-field="site" placeholder="Municipio o referencia de obra"></label>
+            <label>Tipo de equipo<select data-field="category"><option value="">Selecciona…</option><option>Aerotermia / bomba de calor</option><option>Aire acondicionado / HVAC</option><option>Caldera / calefacción</option><option>Solar / inversor</option><option>Electrodoméstico profesional</option><option>Otro equipo técnico</option></select></label>
+            <label>Fabricante<input data-field="brand" placeholder="Mitsubishi, Panasonic, LG…"></label>
+            <label>Modelo<input data-field="model" placeholder="PUHZ-SW100VAA…"></label>
+            <label>Número de serie<input data-field="serial" placeholder="Exactamente como en placa"></label>
+            <label>Distribuidor / vendedor<input data-field="distributor" placeholder="Quién suministró el equipo"></label>
+            <label>Referencia de compra<input data-field="purchaseRef" placeholder="Factura, albarán o pedido"></label>
+            <label>Fecha de instalación<input data-field="installDate" type="date"></label>
+            <label>Meses de garantía<input data-field="warrantyMonths" type="number" min="0" max="180" placeholder="36"></label>
+            <label class="wide">Notas de instalación<textarea data-field="installNotes" placeholder="Puesta en marcha, particularidades, personas presentes, documentación entregada…"></textarea></label>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-title">
+            <div><h2>2. Evidencia fotográfica y documental</h2><p>Marca lo crítico antes de generar el ZIP. Las imágenes se comprimen en el navegador.</p></div>
+          </div>
+          <div class="notice warn">No incluyas datos personales innecesarios en fotos o notas. Si el fabricante exige más documentación, añádela en observaciones.</div>
+          <div class="evidence-grid" id="evidence-grid"></div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-title">
+            <div><h2>3. Avería y reclamación</h2><p>Describe hechos observables. No afirmes causa raíz si todavía no está diagnosticada.</p></div>
+          </div>
+          <div class="form-grid" id="claim-form">
+            <label>Fecha de detección<input data-claim="failureDate" type="date"></label>
+            <label>Detectada por<input data-claim="discoveredBy" placeholder="Técnico, cliente, SAT…"></label>
+            <label>Pieza / componente<input data-claim="part" placeholder="Compresor, placa, ventilador…"></label>
+            <label>Referencia fabricante/SAT<input data-claim="manufacturerRef" placeholder="N.º de parte, ticket o incidencia"></label>
+            <label>Plazo interno de reclamación (días)<input data-claim="claimDeadlineDays" type="number" min="1" max="365" placeholder="30"></label>
+            <label>Coste estimado si se rechaza (€)<input data-claim="estimatedCost" type="number" min="0" step="0.01" placeholder="0"></label>
+            <label class="wide">Descripción observable de la avería<textarea data-claim="description" placeholder="Qué falla, desde cuándo, códigos, ruido, fuga, comportamiento, pruebas realizadas…"></textarea></label>
+            <label class="wide">Actuaciones ya realizadas<textarea data-claim="actions" placeholder="Mediciones, reinicios, piezas cambiadas, contactos con SAT, instrucciones recibidas…"></textarea></label>
+            <label class="wide">Observaciones para el fabricante<textarea data-claim="manufacturerNotes" placeholder="Documentación adicional, condiciones de instalación, mantenimiento, matrícula de gas, contrato de mantenimiento…"></textarea></label>
+          </div>
+        </article>
+
+        <article class="step-card" id="exportar">
+          <div class="step-title">
+            <div><h2>4. Validar y exportar</h2><p>El ZIP incluye expediente HTML, datos JSON, fotos y manifiesto SHA-256.</p></div>
+          </div>
+          <div id="validation-panel"></div>
+          <div class="action-bar" style="margin-top:16px">
+            <button class="btn" id="generate-zip" type="button">Generar ZIP verificable</button>
+            <button class="btn secondary" id="preview-pack" type="button">Vista previa imprimible</button>
+            <button class="btn ghost" id="duplicate-case" type="button">Duplicar expediente</button>
+          </div>
+          <p class="muted" style="margin-top:12px">La huella facilita detectar cambios posteriores; no certifica autoría ni veracidad por sí sola. Revisa el procedimiento oficial del fabricante antes de enviar.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

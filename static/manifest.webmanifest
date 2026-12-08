@@ -1,0 +1,11 @@
+{
+  "name": "GarantíaLista",
+  "short_name": "GarantíaLista",
+  "description": "Expedientes locales de garantía para instaladores técnicos.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#0c6b57",
+  "lang": "es",
+  "icons": []
+}

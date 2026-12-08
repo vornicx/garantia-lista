@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarantíaLista — Expedientes de garantía para instaladores</title>
+  <meta name="description" content="Convierte fotos, número de serie, factura y avería en un expediente de garantía trazable para instaladores de aerotermia, HVAC y equipos técnicos.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <a class="logo" href="/"><span class="logo-mark">GL</span><span>GarantíaLista</span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#problema">Problema</a>
+        <a href="#producto">Producto</a>
+        <a href="#precio">Precio</a>
+        <a class="btn small" href="/app">Abrir beta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Para instaladores de aerotermia, clima y equipos técnicos</div>
+          <h1>No pierdas una garantía por falta de pruebas.</h1>
+          <p class="lead">GarantíaLista convierte la placa del equipo, la instalación, la factura y la avería en un expediente descargable, ordenado y con huella de integridad. Funciona en el navegador y no sube las fotos a ningún servidor.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/app">Crear un expediente gratis</a>
+            <a class="btn secondary" href="#precio">Reservar plan fundador</a>
+          </div>
+          <p class="proof-note">Beta local gratuita. No promete que el fabricante acepte la reclamación: ordena la evidencia que suele pedir y deja visibles los huecos antes de enviarla.</p>
+        </div>
+        <div class="mock" aria-label="Vista conceptual del producto">
+          <div class="mock-inner">
+            <div class="mock-head"><strong>Aerotermia · exp. GL-2417</strong><span class="status-pill">4 huecos críticos</span></div>
+            <div class="mock-body">
+              <div class="check-row"><span class="check-icon">✓</span><div><strong>Placa modelo / serie</strong><small>IMG_1042.jpg · añadida hoy</small></div><span>OK</span></div>
+              <div class="check-row pending"><span class="check-icon">!</span><div><strong>Factura o albarán</strong><small>Necesario para acreditar fecha de compra</small></div><span>Falta</span></div>
+              <div class="check-row"><span class="check-icon">✓</span><div><strong>Pieza averiada</strong><small>3 fotos comprimidas en el ZIP</small></div><span>OK</span></div>
+              <div class="hashline">sha256: 8d4f…c91b · expediente.html · datos.json · fotos/</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="problema">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">El coste está en el rechazo</div>
+          <h2>La avería se repara en horas; la reclamación se pierde en papeleo.</h2>
+          <p>Los fabricantes piden pruebas concretas y cada uno tiene su procedimiento. Si falta la factura, el número de serie o la puesta en marcha, el instalador puede acabar asumiendo pieza y mano de obra.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>Documentación dispersa</h3><p>Fotos en el móvil del técnico, factura en oficina, número de serie en WhatsApp y la fecha de instalación en una hoja suelta.</p></article>
+          <article class="card"><h3>Requisitos variables</h3><p>Rointe menciona factura, certificado de instalación, puesta en marcha o acta de entrega; LG exige justificante con modelo y serie legibles; Panasonic canaliza reclamaciones por vendedor o servicio autorizado.</p></article>
+          <article class="card"><h3>Plazos y trazabilidad</h3><p>Cuando pasan semanas, reconstruir qué foto pertenecía a qué equipo consume tiempo y reduce credibilidad.</p></article>
+        </div>
+        <p class="muted" style="margin-top:18px;font-size:.9rem">Fuentes públicas consultadas: <a href="https://rointe.com/condiciones-garantia/">condiciones Rointe</a>, <a href="https://www.lg.com/content/dam/channel/wcms/es/postventa/pdfs-garantias/LG_Garantia_Aire_Acondicionado.pdf">garantía LG aire acondicionado</a>, <a href="https://www.aircon.panasonic.eu/ES_es/happening/Informacion-sobre-garantias-panasonic/">información Panasonic</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="producto">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">Qué hace hoy</div>
+          <h2>Un expediente listo para revisar antes de reclamar.</h2>
+          <p>La beta ya implementa el núcleo local: captura guiada, validación de huecos, compresión de fotos, exportación ZIP y huella SHA-256 de cada archivo.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="number">1</div><h3>Ficha del equipo</h3><p>Marca, modelo, serie, instalación, distribuidor, referencia de compra y fecha de fin de garantía.</p></article>
+          <article class="card"><div class="number">2</div><h3>Evidencia guiada</h3><p>Checklist de placa, instalación, factura, pieza averiada, código de error y mediciones. Marca lo crítico y lo recomendable.</p></article>
+          <article class="card"><div class="number">3</div><h3>ZIP verificable</h3><p>Genera <code>expediente.html</code>, <code>datos.json</code>, fotos y manifiesto SHA-256 para compartir o archivar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted">
+      <div class="shell grid-2">
+        <div class="card">
+          <h3>Lo que no es</h3>
+          <ul>
+            <li>No es un ERP, un TPV ni un sistema completo de field service.</li>
+            <li>No decide si la garantía está cubierta ni envía la reclamación al fabricante.</li>
+            <li>No sustituye el criterio técnico ni el procedimiento oficial de cada marca.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Diseñado para el móvil del técnico</h3>
+          <ul>
+            <li>Sin instalación: se abre en el navegador.</li>
+            <li>Sin cuenta para la beta local.</li>
+            <li>Los datos del expediente permanecen en el dispositivo salvo que el usuario exporte o comparta el ZIP.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precio">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">Validación comercial</div>
+          <h2>Gratis para probar el flujo. Plan fundador solo si encaja.</h2>
+          <p>No hay cobro automático todavía. La reserva registra interés y la primera venta se cerrará manualmente con alcance, precio y factura claros.</p>
+        </div>
+        <div class="pricing">
+          <article class="card price-card">
+            <span class="badge">Beta local</span>
+            <div class="price">0 €</div>
+            <ul class="feature-list">
+              <li>Expedientes locales en el navegador</li>
+              <li>Checklist guiado y validación de huecos</li>
+              <li>Exportación ZIP con manifiesto SHA-256</li>
+              <li>Sin cuenta ni subida de fotos</li>
+            </ul>
+            <a class="btn ghost" href="/app">Probar ahora</a>
+          </article>
+          <article class="card price-card featured">
+            <span class="badge">Reserva fundadora</span>
+            <div class="price">19 €<span>/mes + IVA</span></div>
+            <ul class="feature-list">
+              <li>Para las primeras 10 empresas aceptadas</li>
+              <li>Onboarding manual y plantilla de su fabricante principal</li>
+              <li>Prioridad en recordatorios, equipos y copia cloud cuando se activen</li>
+              <li>Sin cobro automático ni permanencia</li>
+            </ul>
+            <a class="btn" href="#interes">Reservar sin tarjeta</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="interes">
+      <div class="shell lead-box">
+        <div>
+          <div class="eyebrow">Siguiente paso</div>
+          <h2>¿Quieres validarlo con tus próximas 3 reclamaciones?</h2>
+          <p class="muted">Deja el email de trabajo y tipo de instalación. El objetivo de la primera llamada es comprobar si tus fabricantes rechazan o retrasan reclamaciones por documentación, no venderte una suite.</p>
+          <blockquote class="quote">“Si en 15 minutos no aparece un caso real donde esto te habría ahorrado tiempo o dinero, no tiene sentido seguir.”<small>Criterio de corte de la validación</small></blockquote>
+        </div>
+        <form class="lead-form card" id="lead-form">
+          <label>Email de trabajo<input name="email" type="email" autocomplete="email" required placeholder="nombre@empresa.es"></label>
+          <label>Empresa o nombre comercial<input name="company" required placeholder="Instalaciones Ejemplo S.L."></label>
+          <label>Rol<select name="role"><option value="">Selecciona…</option><option>Instalador / técnico</option><option>Oficina / administración</option><option>Responsable de empresa</option><option>Servicio técnico autorizado</option><option>Otro</option></select></label>
+          <label>¿Qué equipos instaláis y qué fabricante os exige más documentación?<textarea name="interest" placeholder="Ej.: aerotermia y calderas; solemos reclamar a…"></textarea></label>
+          <input class="hidden-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Registrar interés</button>
+          <div class="form-status" id="lead-status" role="status" aria-live="polite"></div>
+          <small class="muted">Solo se guardan los datos de este formulario para contacto comercial. Las fotos y expedientes de la beta no se envían al servidor.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <span>GarantíaLista · MVP en validación · Sin analítica de terceros</span>
+      <span>Documento de carácter comercial preliminar; revisar condiciones antes de publicación definitiva.</span>
+    </div>
+  </footer>
+  <script src="/landing.js" defer></script>
+</body>
+</html>
