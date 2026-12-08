@@ -615,7 +615,63 @@
     reader.readAsText(file);
   }
 
+  function sampleImage(title, subtitle, color) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 560;
+    const context = canvas.getContext('2d');
+    context.fillStyle = color;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = 'rgba(255,255,255,.12)';
+    for (let x = -80; x < canvas.width; x += 120) {
+      context.fillRect(x, 0, 28, canvas.height);
+    }
+    context.fillStyle = '#fff';
+    context.font = '700 54px system-ui, sans-serif';
+    context.fillText(title, 54, 250);
+    context.font = '500 30px system-ui, sans-serif';
+    context.fillText(subtitle, 54, 315);
+    context.font = '500 22px system-ui, sans-serif';
+    context.fillText('IMAGEN DE DEMOSTRACIÓN — sin datos reales', 54, 495);
+    return canvas.toDataURL('image/jpeg', 0.82);
+  }
+
+  function loadSampleCase() {
+    const item = newCase();
+    item.installation = {
+      installer: 'Clima Demo Andalucía', technician: 'Técnico 1', customerRef: 'Cliente demo 042', site: 'Sevilla', category: 'Aerotermia / bomba de calor',
+      brand: 'DemoTherm', model: 'DT-AERO-9000', serial: 'DEMO-4521E88341', distributor: 'Distribuidor Demo Sur', purchaseRef: 'ALB-DEMO-118',
+      installDate: '2025-03-18', warrantyMonths: '36', installNotes: 'Puesta en marcha documentada por el SAT. Instalación con suficiente espacio de servicio. Datos ficticios.',
+    };
+    item.claim = {
+      failureDate: '2026-12-01', discoveredBy: 'Técnico en mantenimiento', part: 'Ventilador unidad exterior', manufacturerRef: 'SAT-DEMO-77', claimDeadlineDays: '30', estimatedCost: '420',
+      status: 'Documentación lista', sentDate: '', recoveredAmount: '', resolutionDate: '',
+      description: 'La unidad exterior vibra y se detiene con error de ventilador tras varios minutos de funcionamiento. Se comprueba alimentación y se reinicia sin cambio. Datos ficticios.',
+      actions: 'Revisión visual, comprobación de alimentación y consulta al distribuidor. No se ha sustituido la pieza todavía.',
+      manufacturerNotes: 'Expediente de demostración; no enviar a ningún fabricante.',
+    };
+    const samples = {
+      plate: ['PLACA DEMO', 'Modelo WH-ADC · S/N DEMO-4521', '#123d35'],
+      installation: ['INSTALACIÓN DEMO', 'Vista general de unidad exterior', '#315f56'],
+      proof: ['ALBARÁN DEMO', 'Documento ficticio de compra', '#6a5730'],
+      failure: ['PIEZA DEMO', 'Ventilador con síntoma de avería', '#69362e'],
+      error: ['ERROR E-DEMO', 'Pantalla ficticia de diagnóstico', '#303d68'],
+    };
+    Object.entries(samples).forEach(([id, [title, subtitle, color]]) => {
+      item.evidence[id] = {
+        dataUrl: sampleImage(title, subtitle, color), mime: 'image/jpeg', name: `${id}-demo.jpg`, originalSize: 0,
+        capturedAt: new Date().toISOString(), note: 'Imagen generada para demostración.',
+      };
+    });
+    state.cases.push(item);
+    state.currentId = item.id;
+    saveState();
+    fillForms();
+    renderAll();
+  }
+
   function bindActions() {
+    $('#load-sample').addEventListener('click', loadSampleCase);
     $('#new-case').addEventListener('click', () => {
       const item = newCase();
       state.cases.push(item);
