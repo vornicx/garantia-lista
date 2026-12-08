@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: garantia-lista
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 app.py --port $PORT
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_TOKEN
+        sync: false

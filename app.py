@@ -206,10 +206,11 @@ class Handler(SimpleHTTPRequestHandler):
         )
 
 
-def run(port: int = 8000):
+def run(port: int = 8000, host: str | None = None):
     connect()
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"GarantíaLista disponible en http://127.0.0.1:{port}")
+    bind_host = host if host is not None else os.environ.get("HOST", "127.0.0.1")
+    server = ThreadingHTTPServer((bind_host, port), Handler)
+    print(f"GarantíaLista disponible en http://{bind_host}:{port}")
     server.serve_forever()
 
 
