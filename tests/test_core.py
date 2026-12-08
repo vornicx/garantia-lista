@@ -46,7 +46,7 @@ class StaticFilesTest(unittest.TestCase):
         self.static = self.root / "static"
 
     def test_required_files_exist(self):
-        for name in ["index.html", "app.html", "styles.css", "landing.js", "app.js", "manifest.webmanifest"]:
+        for name in ["index.html", "app.html", "styles.css", "landing.js", "app.js", "manifest.webmanifest", "aviso-legal.html", "privacidad.html"]:
             self.assertTrue((self.static / name).exists(), name)
 
     def test_no_external_scripts_or_styles(self):

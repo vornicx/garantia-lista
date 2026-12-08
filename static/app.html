@@ -96,6 +96,10 @@
             <label>Referencia fabricante/SAT<input data-claim="manufacturerRef" placeholder="N.º de parte, ticket o incidencia"></label>
             <label>Plazo interno de reclamación (días)<input data-claim="claimDeadlineDays" type="number" min="1" max="365" placeholder="30"></label>
             <label>Coste estimado si se rechaza (€)<input data-claim="estimatedCost" type="number" min="0" step="0.01" placeholder="0"></label>
+            <label>Estado de la reclamación<select data-claim="status"><option>Capturado</option><option>Documentación lista</option><option>Enviado al fabricante/distribuidor</option><option>En revisión</option><option>Aceptado / pagado</option><option>Rechazado</option></select></label>
+            <label>Fecha de envío<input data-claim="sentDate" type="date"></label>
+            <label>Importe recuperado (€)<input data-claim="recoveredAmount" type="number" min="0" step="0.01" placeholder="0"></label>
+            <label>Fecha de resolución<input data-claim="resolutionDate" type="date"></label>
             <label class="wide">Descripción observable de la avería<textarea data-claim="description" placeholder="Qué falla, desde cuándo, códigos, ruido, fuga, comportamiento, pruebas realizadas…"></textarea></label>
             <label class="wide">Actuaciones ya realizadas<textarea data-claim="actions" placeholder="Mediciones, reinicios, piezas cambiadas, contactos con SAT, instrucciones recibidas…"></textarea></label>
             <label class="wide">Observaciones para el fabricante<textarea data-claim="manufacturerNotes" placeholder="Documentación adicional, condiciones de instalación, mantenimiento, matrícula de gas, contrato de mantenimiento…"></textarea></label>

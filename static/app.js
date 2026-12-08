@@ -15,7 +15,7 @@
   ];
 
   const INSTALL_FIELDS = ['installer','technician','customerRef','site','category','brand','model','serial','distributor','purchaseRef','installDate','warrantyMonths','installNotes'];
-  const CLAIM_FIELDS = ['failureDate','discoveredBy','part','manufacturerRef','claimDeadlineDays','estimatedCost','description','actions','manufacturerNotes'];
+  const CLAIM_FIELDS = ['failureDate','discoveredBy','part','manufacturerRef','claimDeadlineDays','estimatedCost','status','sentDate','recoveredAmount','resolutionDate','description','actions','manufacturerNotes'];
 
   const $ = (selector) => document.querySelector(selector);
   const encoder = new TextEncoder();
@@ -42,7 +42,7 @@
       },
       claim: {
         failureDate: '', discoveredBy: '', part: '', manufacturerRef: '', claimDeadlineDays: '30', estimatedCost: '',
-        description: '', actions: '', manufacturerNotes: '',
+        status: 'Capturado', sentDate: '', recoveredAmount: '', resolutionDate: '', description: '', actions: '', manufacturerNotes: '',
       },
       evidence: emptyEvidence(),
       exports: [],
@@ -139,6 +139,24 @@
     return { end, days: daysUntil(end) };
   }
 
+  function manufacturerGuidance(brand) {
+    const normalized = String(brand || '').trim().toLowerCase();
+    if (!normalized) return [];
+    if (normalized.includes('lg')) {
+      return ['Orientación LG: conserva justificante de compra/albarán con modelo y asegúrate de que el número de serie sea legible; revisa la garantía oficial vigente.'];
+    }
+    if (normalized.includes('rointe')) {
+      return ['Orientación Rointe: reúne factura, certificado de instalación, puesta en marcha, acta de entrega o albarán; sin prueba suficiente pueden usar fecha de fabricación/lote.'];
+    }
+    if (normalized.includes('panasonic')) {
+      return ['Orientación Panasonic: identifica distribuidor/tienda y servicio autorizado, porque la reclamación puede canalizarse por esa vía.'];
+    }
+    if (normalized.includes('mitsubishi')) {
+      return ['Orientación Mitsubishi Electric: documenta puesta en marcha/SAT, referencia de intervención y datos de acceso a obra si aplican; verifica su solicitud oficial vigente.'];
+    }
+    return [];
+  }
+
   function validateCase(caseItem) {
     const issues = [];
     const fields = [
@@ -177,6 +195,7 @@
     } else if (deadline && deadline.days <= 7) {
       issues.push({ level: 'advice', text: `Quedan ${deadline.days} días del plazo interno de reclamación.` });
     }
+    manufacturerGuidance(caseItem.installation.brand).forEach((text) => issues.push({ level: 'advice', text }));
     return issues;
   }
 
@@ -434,6 +453,10 @@
       ['Pieza / componente', caseItem.claim.part], ['Referencia fabricante/SAT', caseItem.claim.manufacturerRef],
       ['Plazo interno de reclamación', deadline ? deadline.end.toISOString().slice(0, 10) : ''],
       ['Coste estimado si se rechaza', caseItem.claim.estimatedCost ? `${caseItem.claim.estimatedCost} €` : ''],
+      ['Estado de la reclamación', caseItem.claim.status],
+      ['Fecha de envío', caseItem.claim.sentDate],
+      ['Importe recuperado', caseItem.claim.recoveredAmount ? `${caseItem.claim.recoveredAmount} €` : ''],
+      ['Fecha de resolución', caseItem.claim.resolutionDate],
     ];
     const rowHtml = rows.filter(([, value]) => String(value || '').trim()).map(([key, value]) => `<tr><th>${escapeHtml(key)}</th><td>${escapeHtml(value)}</td></tr>`).join('');
     const photosHtml = photos.map(({ definition, evidence, name }) => {
