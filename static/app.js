@@ -672,6 +672,7 @@
 
   function bindActions() {
     $('#load-sample').addEventListener('click', loadSampleCase);
+    $('#load-sample-hero').addEventListener('click', loadSampleCase);
     $('#new-case').addEventListener('click', () => {
       const item = newCase();
       state.cases.push(item);
