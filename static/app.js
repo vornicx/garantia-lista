@@ -633,10 +633,7 @@
     });
   }
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }
-
+  // No service worker: la beta se sirve también detrás de proxies que no lo admiten.
   bindForms();
   bindActions();
   renderAll();
