@@ -1,6 +1,8 @@
+import hashlib
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 import sys
@@ -65,6 +67,20 @@ class StaticFilesTest(unittest.TestCase):
         js = (self.static / "app.js").read_text(encoding="utf-8")
         for marker in ["manifest-sha256.txt", "buildZip", "validateCase", "localStorage", "crypto.subtle"]:
             self.assertIn(marker, js)
+
+    def test_demo_zip_manifest_hashes_match_contents(self):
+        zip_path = self.static / "demo-expediente.zip"
+        self.assertTrue(zip_path.exists())
+        with zipfile.ZipFile(zip_path) as archive:
+            names = set(archive.namelist())
+            self.assertIn("expediente.html", names)
+            self.assertIn("datos.json", names)
+            self.assertIn("manifest-sha256.txt", names)
+            manifest = archive.read("manifest-sha256.txt").decode("utf-8")
+            for line in manifest.strip().splitlines():
+                expected_hash, name = line.split("  ", 1)
+                actual_hash = hashlib.sha256(archive.read(name)).hexdigest()
+                self.assertEqual(actual_hash, expected_hash, name)
 
 
 if __name__ == "__main__":

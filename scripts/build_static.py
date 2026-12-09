@@ -24,6 +24,7 @@ def root_relative(html: str) -> str:
         'href="/app"': 'href="app/"',
         'href="/aviso-legal.html"': 'href="aviso-legal.html"',
         'href="/privacidad.html"': 'href="privacidad.html"',
+        'href="/demo-expediente.zip"': 'href="demo-expediente.zip"',
         'href="/styles.css"': 'href="styles.css"',
         'href="/manifest.webmanifest"': 'href="manifest.webmanifest"',
         'href="/"': 'href="./"',
@@ -78,6 +79,8 @@ def main():
         if name.endswith(".html"):
             content = inject_config(root_relative(content), config)
         (OUT / name).write_text(content, encoding="utf-8")
+
+    shutil.copy2(STATIC / "demo-expediente.zip", OUT / "demo-expediente.zip")
 
     app_dir = OUT / "app"
     app_dir.mkdir()
