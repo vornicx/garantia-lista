@@ -43,7 +43,13 @@ Fuentes:
 | WarrantyCatch | Reclamos HVAC en EE. UU., deadlines, portales, recuperación | España/UE, español, fabricantes/distribuidores locales, precio menor, funcionamiento local/offline |
 | Suites FSM | Órdenes, planificación, clientes, inventario, garantías | Demasiado pesadas para un taller pequeño que solo quiere documentar reclamaciones |
 | Portales de fabricante | Presentación oficial de la reclamación | No preparan ni verifican el expediente antes de entrar al portal |
+| Garantto | Órdenes digitales de garantía/mantenimiento para talleres, marcas y retail | Producto más amplio de posventa; GarantíaLista sería una cuña ligera para preparar evidencia sin implantar un sistema de taller |
+| Garanzia | Gestión de garantías/RMA para fabricantes y distribuidores | Enfocado al fabricante/distribuidor, no al instalador pequeño que solo necesita preparar un expediente |
 | WhatsApp + fotos + Excel | Gratis y familiar | Fotos dispersas, sin validación, sin expediente ni integridad exportable |
+
+Fuentes adicionales:
+- https://garantto.com/
+- https://garanzia.com.br/
 
 ## Oferta inicial
 
