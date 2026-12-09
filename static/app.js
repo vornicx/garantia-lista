@@ -235,6 +235,14 @@
     const deadline = deadlineInfo(item);
     $('#metric-warranty').textContent = warranty ? String(warranty.days) : '—';
     $('#metric-deadline').textContent = deadline ? String(deadline.days) : '—';
+    const money = (value) => `${Math.round(value).toLocaleString('es-ES')} €`;
+    const recovered = state.cases.reduce((sum, caseItem) => sum + (Number(caseItem.claim.recoveredAmount) || 0), 0);
+    const atRisk = state.cases.reduce((sum, caseItem) => {
+      const status = caseItem.claim.status;
+      return ['Aceptado / pagado', 'Rechazado'].includes(status) ? sum : sum + (Number(caseItem.claim.estimatedCost) || 0);
+    }, 0);
+    $('#metric-recovered').textContent = money(recovered);
+    $('#metric-risk').textContent = money(atRisk);
 
     const list = $('#case-list');
     list.innerHTML = '';
