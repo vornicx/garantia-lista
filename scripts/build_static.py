@@ -58,6 +58,7 @@ def inject_config(html: str, config: dict[str, str]) -> str:
     contact = config["PUBLIC_CONTACT_EMAIL"]
     operator = config["PUBLIC_OPERATOR_NAME"]
     if contact:
+        html = html.replace('<meta name="public-contact-email" content="">', f'<meta name="public-contact-email" content="{contact}">')
         html = html.replace("[contacto comercial pendiente]", contact)
         html = html.replace("[email de contacto]", contact)
     if operator:
