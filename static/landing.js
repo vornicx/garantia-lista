@@ -24,7 +24,7 @@
       data.interest || '',
     ].join('\n');
     const link = document.createElement('a');
-    link.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    link.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     link.textContent = 'enviarlo por email';
     status.append('No se pudo registrar automáticamente; puedes ', link, '.');
   }
