@@ -1,6 +1,6 @@
 # Primera tanda — 5 contactos personalizados
 
-Estado: remitente y email configurados. No enviar hasta que la URL pública responda y falte únicamente completar el NIF en el aviso legal.
+Estado: remitente y email configurados. URL pública activa y NIE completado. Mensajes enviados el 2026-12-09; ver pipeline.csv para resultados por empresa.
 
 Configuración pendiente:
 - `Vadim Vornic`: nombre o empresa que firma.

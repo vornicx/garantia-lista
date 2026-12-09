@@ -1,10 +1,10 @@
 empresa,zona,tipo,contacto_publico,fuente,motivo_fit,prioridad,estado
-AeroClima Sevilla,Sevilla,aerotermia/HVAC,info@aerotermiasevilla.es,https://aerotermiasevilla.es/,Instalación y mantenimiento de aerotermia; probable gestión de averías y garantías,alta,no_contactado
-ECLISUR,Sevilla,aerotermia/HVAC,eclisur@eclisur.es,https://www.eclisurclimatizacion.es/es/aerotermia,Especialistas en aerotermia y suelo radiante; email comercial público,alta,no_contactado
-Impurse Energía,Mairena del Alcor / Sevilla,aerotermia/energía,info@impurse.es,https://impurse.es/instalacion-aerotermia-sevilla/,"10+ años, instalación y asistencia post-instalación; email público",alta,no_contactado
-Cordoclima,Córdoba,HVAC/calderas/aerotermia,atencionalcliente@cordoclima.com,https://www.cordoclimamd.es/,Servicio técnico y mantenimiento industrial/doméstico; trabaja aerotermia y calderas,alta,no_contactado
-InnovaTermia,Córdoba,climatización/aerotermia,info@innovatermia.es,http://innovatermia.es/,"Venta, instalación, mantenimiento; email público",alta,no_contactado
-ANROBE Renovables,Córdoba / Jaén / Andalucía,aerotermia,formulario web,https://anroberenovables.com/servicios/,Volumen relevante de instalaciones y reseñas; puede tener proceso de posventa estructurado,media,no_contactado
-Red Málaga Instalaciones,Málaga,aerotermia/HVAC,formulario web,https://www.aerotermiamalaga.com/,Instalación y mantenimiento de aerotermia; partner Samsung,media,no_contactado
-FB Intec,Málaga,aerotermia/HVAC,+34 951 357 120,https://www.fbintec.com/aerotermia/,Instalación y mantenimiento preventivo; contacto empresarial,media,no_contactado
-AI Climaerotermia,Málaga,aerotermia/HVAC,info@aiclimaerotermia.com,https://aiclimaerotermia.com/,Instalación venta reparación mantenimiento; email público,alta,no_contactado
+AeroClima Sevilla,Sevilla,aerotermia/HVAC,info@aerotermiasevilla.es,https://aerotermiasevilla.es/,Instalación y mantenimiento de aerotermia; probable gestión de averías y garantías,alta,contactado_confirmado
+ECLISUR,Sevilla,aerotermia/HVAC,eclisur@eclisur.es,https://www.eclisurclimatizacion.es/es/aerotermia,Especialistas en aerotermia y suelo radiante; email comercial público,alta,bloqueado_spam
+Impurse Energía,Mairena del Alcor / Sevilla,aerotermia/energía,info@impurse.es,https://impurse.es/instalacion-aerotermia-sevilla/,"10+ años, instalación y asistencia post-instalación; email público",alta,contactado_confirmado
+Cordoclima,Córdoba,HVAC/calderas/aerotermia,atencionalcliente@cordoclima.com,https://www.cordoclimamd.es/,Servicio técnico y mantenimiento industrial/doméstico; trabaja aerotermia y calderas,alta,bloqueado_sin_formulario
+InnovaTermia,Córdoba,climatización/aerotermia,info@innovatermia.es,http://innovatermia.es/,"Venta, instalación, mantenimiento; email público",alta,contactado_probable
+ANROBE Renovables,Córdoba / Jaén / Andalucía,aerotermia,formulario web,https://anroberenovables.com/servicios/,Volumen relevante de instalaciones y reseñas; puede tener proceso de posventa estructurado,media,contactado_confirmado
+Red Málaga Instalaciones,Málaga,aerotermia/HVAC,formulario web,https://www.aerotermiamalaga.com/,Instalación y mantenimiento de aerotermia; partner Samsung,media,bloqueado_captcha
+FB Intec,Málaga,aerotermia/HVAC,+34 951 357 120,https://www.fbintec.com/aerotermia/,Instalación y mantenimiento preventivo; contacto empresarial,media,bloqueado_recaptcha
+AI Climaerotermia,Málaga,aerotermia/HVAC,info@aiclimaerotermia.com,https://aiclimaerotermia.com/,Instalación venta reparación mantenimiento; email público,alta,bloqueado_recaptcha

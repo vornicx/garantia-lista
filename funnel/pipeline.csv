@@ -1,6 +1,11 @@
 empresa,contacto_canal,primer_contacto,respuesta,dolor_reconocido,piloto_ofrecido,piloto_inicio,expedientes_reales,ahorro_reportado,decision,mrr_eur,notas
-AeroClima Sevilla,info@aerotermiasevilla.es,pendiente,,,,,,,,0,mensaje redactado
-ECLISUR,eclisur@eclisur.es,pendiente,,,,,,,,0,mensaje redactado
-Impurse Energía,info@impurse.es,pendiente,,,,,,,,0,mensaje redactado
-Cordoclima,atencionalcliente@cordoclima.com,pendiente,,,,,,,,0,mensaje redactado
-InnovaTermia,info@innovatermia.es,pendiente,,,,,,,,0,mensaje redactado
+AeroClima Sevilla,formulario web,2026-12-09,,,,,,,,0,"confirmado: redirige a /gracias/ tras envío"
+Impurse Energía,formulario web,2026-12-09,,,,,,,,0,"confirmado: CF7 clase sent, mensaje 'Formulario enviado con ÉXITO'"
+ANROBE Renovables,formulario web,2026-12-09,,,,,,,,0,"confirmado: admin-ajax success:true 'El envío se ha realizado correctamente'"
+Aerotermia Sevillana,formulario web,2026-12-09,,,,,,,,0,"confirmado: Fluent Forms success:true insert_id 14"
+InnovaTermia,formulario web,2026-12-09,,,,,,,,0,"probable: formulario CF7 reseteado tras submit (comportamiento de éxito); sin texto de confirmación capturado"
+ECLISUR,formulario web,bloqueado,,,,,,,,0,"CF7 marca spam tras 2 intentos (reCAPTCHA v3 en navegador automatizado); pendiente canal email"
+Cordoclima,email,bloqueado,,,,,,,,0,"sin formulario web; requiere capacidad de envío de email"
+FB Intec,formulario web,bloqueado,,,,,,,,0,"reCAPTCHA v3 falla en navegador automatizado"
+Klimátika,formulario web,bloqueado,,,,,,,,0,"admin-ajax devuelve server error del propio sitio (formulario roto)"
+Red Málaga Instalaciones,formulario web,bloqueado,,,,,,,,0,"CAPTCHA visible; no se resuelven captchas"
