@@ -1,11 +1,11 @@
 # Primera tanda — 5 contactos personalizados
 
-Estado: redactada. No enviar hasta configurar remitente, email de respuesta y URL pública.
+Estado: remitente y email configurados. No enviar hasta que la URL pública responda y falte únicamente completar el NIF en el aviso legal.
 
 Configuración pendiente:
-- `{{REMITE_NOMBRE}}`: nombre o empresa que firma.
-- `{{REMITE_EMAIL}}`: email visible de respuesta.
-- `{{DEMO_URL}}`: URL pública de la demo.
+- `Vadim Vornic`: nombre o empresa que firma.
+- `vornicx@gmail.com`: email visible de respuesta.
+- `https://vornicx.github.io/garantia-lista/`: URL pública de la demo.
 - En todos los mensajes mantener la salida clara y no insistir si dicen que no encaja.
 
 ---
@@ -29,9 +29,9 @@ Si habéis tenido ese problema en los últimos 12 meses, ¿puedo haceros 3 pregu
 Si no encaja con vosotros, dímelo y no insisto.
 
 Gracias,
-{{REMITE_NOMBRE}}
-{{REMITE_EMAIL}}
-{{DEMO_URL}}
+Vadim Vornic
+vornicx@gmail.com
+https://vornicx.github.io/garantia-lista/
 
 ---
 
@@ -54,9 +54,9 @@ Si este problema os ha aparecido en el último año, ¿puedo haceros 3 preguntas
 Si no encaja, dímelo y no insisto.
 
 Gracias,
-{{REMITE_NOMBRE}}
-{{REMITE_EMAIL}}
-{{DEMO_URL}}
+Vadim Vornic
+vornicx@gmail.com
+https://vornicx.github.io/garantia-lista/
 
 ---
 
@@ -79,9 +79,9 @@ Si os ha pasado en los últimos 12 meses, ¿puedo haceros 3 preguntas por email 
 Si no encaja con vosotros, dímelo y no insisto.
 
 Gracias,
-{{REMITE_NOMBRE}}
-{{REMITE_EMAIL}}
-{{DEMO_URL}}
+Vadim Vornic
+vornicx@gmail.com
+https://vornicx.github.io/garantia-lista/
 
 ---
 
@@ -104,9 +104,9 @@ Si habéis tenido ese problema en los últimos 12 meses, ¿puedo haceros 3 pregu
 Si no encaja, dímelo y no insisto.
 
 Gracias,
-{{REMITE_NOMBRE}}
-{{REMITE_EMAIL}}
-{{DEMO_URL}}
+Vadim Vornic
+vornicx@gmail.com
+https://vornicx.github.io/garantia-lista/
 
 ---
 
@@ -129,6 +129,6 @@ Si os ha pasado en el último año, ¿puedo haceros 3 preguntas por email o en u
 Si no encaja con vosotros, dímelo y no insisto.
 
 Gracias,
-{{REMITE_NOMBRE}}
-{{REMITE_EMAIL}}
-{{DEMO_URL}}
+Vadim Vornic
+vornicx@gmail.com
+https://vornicx.github.io/garantia-lista/
