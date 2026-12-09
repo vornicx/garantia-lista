@@ -26,12 +26,15 @@ Fuentes:
 - Rointe indica que la documentación acreditativa puede incluir factura, certificado de instalación, documento de puesta en marcha, acta de entrega, albarán u otra documentación razonablemente aceptada. También se reserva calcular la garantía desde fabricación/lote si no hay prueba suficiente.
 - LG exige justificante de compra original o albarán con modelo; si el número de serie está desfigurado, falta o es ilegible, la garantía puede quedar anulada salvo otro medio de prueba válido.
 - Panasonic indica que las reparaciones en garantía se gestionan a través del distribuidor/tienda o servicio técnico autorizado.
+- Daikin ofrece registro Stand By Me mediante código de puesta en marcha o registro manual con números de serie, dirección de instalación y factura legible; no equivale a probar que toda reclamación lo exija, pero confirma la importancia operativa de esos datos.
 - Hay casos públicos de usuarios e instalaciones discutiendo denegaciones por falta de puesta en marcha, legalización o documentación; son anécdotas, no prevalencia. En Solarweb aparecen disputas sobre puesta en marcha Daikin y fichas/documentación de intervención que no se entregan.
 
 Fuentes:
 - https://rointe.com/condiciones-garantia/
 - https://www.lg.com/content/dam/channel/wcms/es/postventa/pdfs-garantias/LG_Garantia_Aire_Acondicionado.pdf
 - https://www.aircon.panasonic.eu/ES_es/happening/Informacion-sobre-garantias-panasonic/
+- https://standbyme.daikin.es/es/register/
+- https://www.daikin.eu/content/dam/document-library/catalogues/heat/Stand%20By%20me_Quick%20registration_End%20user_Focus%20topic_ECPES16-738_Spanish.pdf
 - https://nergiza.com/foro/threads/caldera-junkers-estropeada-a-los-2-5-anos.12646/
 - https://www.solarweb.net/forosolar/aerotermia/57081-instalacion-legalizada-fraude-total.html
 - https://www.solarweb.net/forosolar/aerotermia/47353-chanchullos-print.html

@@ -148,6 +148,9 @@
     if (normalized.includes('rointe')) {
       return ['Orientación Rointe: reúne factura, certificado de instalación, puesta en marcha, acta de entrega o albarán; sin prueba suficiente pueden usar fecha de fabricación/lote.'];
     }
+    if (normalized.includes('daikin')) {
+      return ['Orientación Daikin: conserva el código de puesta en marcha si existe, números de serie de unidades y factura legible; el registro Stand By Me puede pedir esos datos y la dirección de instalación.'];
+    }
     if (normalized.includes('panasonic')) {
       return ['Orientación Panasonic: identifica distribuidor/tienda y servicio autorizado, porque la reclamación puede canalizarse por esa vía.'];
     }
