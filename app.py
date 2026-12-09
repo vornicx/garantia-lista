@@ -105,6 +105,39 @@ def lead_count(db_path: Path = DB_PATH) -> int:
         conn.close()
 
 
+def public_config() -> dict[str, str]:
+    path = ROOT / "public-config.json"
+    file_config = {}
+    if path.exists():
+        file_config = json.loads(path.read_text(encoding="utf-8"))
+    keys = [
+        "PUBLIC_CONTACT_EMAIL",
+        "PUBLIC_OPERATOR_NAME",
+        "PUBLIC_OPERATOR_TAX_ID",
+        "PUBLIC_OPERATOR_ADDRESS",
+        "PUBLIC_OPERATOR_REGISTRY",
+    ]
+    config = {
+        key: (os.environ.get(key) or str(file_config.get(key, "")) or "Pendiente de configuración pública").strip()
+        for key in keys
+    }
+    config["PUBLIC_LEGAL_DATE"] = os.environ.get("PUBLIC_LEGAL_DATE", time.strftime("%Y-%m-%d"))
+    return config
+
+
+def inject_public_config(html: str) -> str:
+    config = public_config()
+    contact = config["PUBLIC_CONTACT_EMAIL"]
+    if contact != "Pendiente de configuración pública":
+        html = html.replace(
+            '<meta name="public-contact-email" content="">',
+            f'<meta name="public-contact-email" content="{contact}">',
+        )
+    for key, value in config.items():
+        html = html.replace("{{" + key + "}}", value)
+    return html
+
+
 class Handler(SimpleHTTPRequestHandler):
     server_version = "GarantiaLista/0.1"
 
@@ -129,6 +162,14 @@ class Handler(SimpleHTTPRequestHandler):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _html(self, filename: str):
+        body = inject_public_config((STATIC / filename).read_text(encoding="utf-8")).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -176,10 +217,15 @@ class Handler(SimpleHTTPRequestHandler):
                 },
             )
             return
-        if path == "/app":
-            self.path = "/app.html"
-        elif path == "/":
-            self.path = "/index.html"
+        html_routes = {
+            "/": "index.html",
+            "/app": "app.html",
+            "/aviso-legal.html": "aviso-legal.html",
+            "/privacidad.html": "privacidad.html",
+        }
+        if path in html_routes:
+            self._html(html_routes[path])
+            return
         super().do_GET()
 
     def do_POST(self):
