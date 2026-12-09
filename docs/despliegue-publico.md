@@ -1,30 +1,35 @@
-# Despliegue público — pendiente de autorización
+# Despliegue público
 
-No ejecutar hasta que Vadim apruebe nombre, titular legal, contacto y publicación.
+Publicación del repo autorizada por Vadim y ejecutada en `vornicx/garantia-lista`. La publicación web sigue condicionada a completar identidad legal/contacto y activar GitHub Pages.
 
-## Opción recomendada para MVP: Render web service
+## Opción activa para MVP: GitHub Pages estático
 
-Ventaja: ejecuta el backend de captura de leads sin gestionar servidor. Coste inicial 0 € si el plan gratuito sigue disponible. Limitación: el servicio gratuito puede dormir y SQLite no es una estrategia duradera de persistencia.
+Ventaja: coste 0 €, sin backend que operar y suficiente para demo local-first. Limitación: el formulario no puede guardar leads en servidor; si falla el endpoint, la landing ofrece enviar el interés por email al contacto público.
 
-Pasos:
+Pasos restantes:
 
-1. Crear/pushear el repositorio `garantia-lista`.
-2. En Render: **New → Blueprint** y conectar el repo. `render.yaml` ya define runtime Python, `HOST=0.0.0.0` y arranque con `$PORT`.
-3. Configurar `ADMIN_TOKEN` como secret en Render.
-4. Desplegar y comprobar `/api/health`, `/`, `/app`, `/privacidad.html` y un POST de prueba a `/api/leads`.
-5. Exportar/bajar leads periódicamente con `/api/admin/leads` hasta moverlos a una base de datos gestionada.
+1. Activar Pages en `https://github.com/vornicx/garantia-lista/settings/pages` eligiendo **GitHub Actions** como fuente.
+2. Configurar variables del repo en `Settings → Secrets and variables → Actions → Variables`:
+   - `PUBLIC_CONTACT_EMAIL`
+   - `PUBLIC_OPERATOR_NAME`
+   - `PUBLIC_OPERATOR_TAX_ID`
+   - `PUBLIC_OPERATOR_ADDRESS`
+   - `PUBLIC_OPERATOR_REGISTRY` — por ejemplo, los datos registrales de la sociedad o “no inscrito en Registro Mercantil” si es correcto para el titular.
+3. Reejecutar el workflow **Deploy static site**. El build falla deliberadamente si falta cualquiera de esos datos para no publicar aviso legal incompleto.
+4. Comprobar `/`, `/app/`, `/demo-expediente.zip`, `/aviso-legal.html` y `/privacidad.html` en la URL resultante, prevista como `https://vornicx.github.io/garantia-lista/`.
 
-Antes de hacerlo público:
+## Opción posterior: backend de leads
 
-- completar `aviso-legal.html` y `privacidad.html` con el titular real;
-- configurar un email comercial;
-- decidir política de conservación de leads;
-- revisar copy y precio;
-- probar en móvil y escritorio con datos ficticios.
+Render u otro backend ligero puede activar captura automática de leads cuando haya identidad legal, email operativo y política de conservación confirmada. `render.yaml` queda preparado, pero no es necesario para el primer contacto outbound.
 
-## Opción posterior: Cloudflare Pages + Workers/Supabase
+Si se usa Render:
 
-Mejor arquitectura si valida:
+1. **New → Blueprint** y conectar el repo.
+2. Configurar `ADMIN_TOKEN` como secret.
+3. Comprobar `/api/health`, `/`, `/app`, `/privacidad.html` y un POST de prueba a `/api/leads`.
+4. Exportar leads periódicamente con `/api/admin/leads` hasta moverlos a una base de datos gestionada.
+
+## Opción posterior si valida: Cloudflare Pages + Workers/Supabase
 
 - Pages para estáticos;
 - Workers o pequeño backend para leads;

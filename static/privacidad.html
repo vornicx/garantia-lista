@@ -9,23 +9,34 @@
 <body>
   <header class="topbar"><div class="shell"><a class="logo" href="/"><span class="logo-mark">GL</span><span>GarantíaLista</span></a><nav class="nav"><a class="btn small" href="/app">Abrir beta</a></nav></div></header>
   <main class="shell section">
-    <div class="eyebrow">Borrador preliminar</div>
+    <div class="eyebrow">Protección de datos</div>
     <h1 style="font-size:2.6rem">Privacidad</h1>
-    <div class="notice warn"><strong>No publicar externamente sin completar:</strong> titular, NIF, dirección, email de contacto, plazo de conservación y base jurídica revisada.</div>
     <section class="card" style="margin-top:18px">
-      <h2>Datos del formulario comercial</h2>
-      <p>Si envías el formulario de interés, el servidor guarda email, empresa, rol, mensaje, fecha y agente de usuario con la finalidad única de contactar sobre la validación comercial de GarantíaLista.</p>
-      <p>No se venden ni ceden datos a terceros. Puedes pedir acceso, rectificación o supresión al contacto del titular cuando se complete esta página.</p>
+      <h2>Responsable del tratamiento</h2>
+      <p><strong>{{PUBLIC_OPERATOR_NAME}}</strong> · NIF {{PUBLIC_OPERATOR_TAX_ID}} · {{PUBLIC_OPERATOR_ADDRESS}} · Contacto: {{PUBLIC_CONTACT_EMAIL}}</p>
+    </section>
+    <section class="card" style="margin-top:18px">
+      <h2>Datos de contacto comercial</h2>
+      <p>Si envías el formulario de interés o escribes por email, se tratarán tu email, empresa, rol, mensaje y fecha para responder, valorar un piloto y gestionar la relación comercial de GarantíaLista.</p>
+      <p>La base jurídica es tu consentimiento al enviar el formulario o email y, cuando proceda, la ejecución de medidas precontractuales solicitadas por ti. No se venden ni ceden datos a terceros para marketing.</p>
+      <p>Los datos se conservarán mientras exista relación o interés razonable en la validación y, como máximo, 24 meses desde el último contacto, salvo obligación legal de conservarlos o petición de supresión anterior.</p>
     </section>
     <section class="card" style="margin-top:18px">
       <h2>Expedientes y fotos</h2>
       <p>En la beta local, los datos del equipo, avería, fotos y PDF se guardan en el navegador del usuario y el ZIP se genera en ese navegador. La aplicación no envía esos archivos al servidor.</p>
-      <p>Exportar o compartir el ZIP es una acción del usuario. Las fotos pueden contener datos personales o información sensible si el usuario las captura; se recomienda minimizarlos.</p>
+      <p>Exportar o compartir el ZIP es una acción del usuario. Las fotos pueden contener datos personales o información sensible si el usuario las captura; se recomienda minimizarlos y usar referencias internas en lugar de datos de clientes cuando sea posible.</p>
     </section>
     <section class="card" style="margin-top:18px">
-      <h2>Alojamiento y registros técnicos</h2>
-      <p>El proveedor de alojamiento puede registrar dirección IP, fecha, navegador y páginas servidas por necesidades técnicas y de seguridad. Esta página debe revisarse con el proveedor definitivo antes de publicarse.</p>
+      <h2>Alojamiento, email y registros técnicos</h2>
+      <p>El proveedor de alojamiento web y el proveedor de correo pueden tratar dirección IP, fecha, navegador, páginas servidas y metadatos de comunicación por necesidades técnicas, seguridad y entrega del servicio.</p>
+      <p>Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo cuando su infraestructura lo requiera; en ese caso se regirán por las salvaguardas y mecanismos contractuales que cada proveedor ofrezca.</p>
     </section>
+    <section class="card" style="margin-top:18px">
+      <h2>Derechos</h2>
+      <p>Puedes solicitar acceso, rectificación, supresión, oposición, limitación, portabilidad y retirada del consentimiento escribiendo a {{PUBLIC_CONTACT_EMAIL}}. También puedes reclamar ante la Agencia Española de Protección de Datos si consideras que el tratamiento no se ajusta a la normativa.</p>
+      <p>Esta web no usa analítica de terceros ni cookies publicitarias en la beta actual.</p>
+    </section>
+    <p class="muted">Última actualización: {{PUBLIC_LEGAL_DATE}}</p>
   </main>
 </body>
 </html>

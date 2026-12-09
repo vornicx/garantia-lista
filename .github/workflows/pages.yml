@@ -27,6 +27,9 @@ jobs:
         env:
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
           PUBLIC_OPERATOR_NAME: ${{ vars.PUBLIC_OPERATOR_NAME }}
+          PUBLIC_OPERATOR_TAX_ID: ${{ vars.PUBLIC_OPERATOR_TAX_ID }}
+          PUBLIC_OPERATOR_ADDRESS: ${{ vars.PUBLIC_OPERATOR_ADDRESS }}
+          PUBLIC_OPERATOR_REGISTRY: ${{ vars.PUBLIC_OPERATOR_REGISTRY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

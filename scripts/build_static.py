@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build a static version of GarantíaLista for GitHub Pages."""
+from datetime import date
 from pathlib import Path
 import os
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "static"
@@ -52,20 +54,31 @@ def public_config() -> dict[str, str]:
     return {
         "PUBLIC_CONTACT_EMAIL": os.environ.get("PUBLIC_CONTACT_EMAIL", "").strip(),
         "PUBLIC_OPERATOR_NAME": os.environ.get("PUBLIC_OPERATOR_NAME", "").strip(),
+        "PUBLIC_OPERATOR_TAX_ID": os.environ.get("PUBLIC_OPERATOR_TAX_ID", "").strip(),
+        "PUBLIC_OPERATOR_ADDRESS": os.environ.get("PUBLIC_OPERATOR_ADDRESS", "").strip(),
+        "PUBLIC_OPERATOR_REGISTRY": os.environ.get("PUBLIC_OPERATOR_REGISTRY", "").strip(),
+        "PUBLIC_LEGAL_DATE": os.environ.get("PUBLIC_LEGAL_DATE", date.today().isoformat()).strip(),
     }
 
 
 def inject_config(html: str, config: dict[str, str]) -> str:
     contact = config["PUBLIC_CONTACT_EMAIL"]
-    operator = config["PUBLIC_OPERATOR_NAME"]
     if contact:
         html = html.replace('<meta name="public-contact-email" content="">', f'<meta name="public-contact-email" content="{contact}">')
-        html = html.replace("[contacto comercial pendiente]", contact)
-        html = html.replace("[email de contacto]", contact)
-    if operator:
-        html = html.replace("[titular pendiente]", operator)
-        html = html.replace("[titular]", operator)
+    for key, value in config.items():
+        html = html.replace("{{" + key + "}}", value)
     return html
+
+
+def missing_required(config: dict[str, str]) -> list[str]:
+    required = [
+        "PUBLIC_CONTACT_EMAIL",
+        "PUBLIC_OPERATOR_NAME",
+        "PUBLIC_OPERATOR_TAX_ID",
+        "PUBLIC_OPERATOR_ADDRESS",
+        "PUBLIC_OPERATOR_REGISTRY",
+    ]
+    return [key for key in required if not config[key]]
 
 
 def main():
@@ -73,6 +86,10 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     config = public_config()
+    missing = missing_required(config)
+    if missing:
+        print("Missing required public legal/contact configuration: " + ", ".join(missing), file=sys.stderr)
+        sys.exit(2)
 
     for name in ROOT_FILES:
         content = (STATIC / name).read_text(encoding="utf-8")

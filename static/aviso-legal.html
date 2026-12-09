@@ -9,12 +9,15 @@
 <body>
   <header class="topbar"><div class="shell"><a class="logo" href="/"><span class="logo-mark">GL</span><span>GarantíaLista</span></a><nav class="nav"><a class="btn small" href="/app">Abrir beta</a></nav></div></header>
   <main class="shell section">
-    <div class="eyebrow">Borrador preliminar</div>
+    <div class="eyebrow">Información legal</div>
     <h1 style="font-size:2.6rem">Aviso legal</h1>
-    <div class="notice warn"><strong>No publicar externamente sin completar:</strong> titular, NIF, domicilio, email, registro mercantil si aplica y condiciones revisadas.</div>
     <section class="card" style="margin-top:18px">
-      <h2>Titular</h2>
-      <p>Pendiente de completar antes de la publicación externa. Este MVP está en validación y no debe presentarse como servicio definitivo.</p>
+      <h2>Titular del servicio</h2>
+      <p><strong>Nombre o razón social:</strong> {{PUBLIC_OPERATOR_NAME}}<br>
+      <strong>NIF:</strong> {{PUBLIC_OPERATOR_TAX_ID}}<br>
+      <strong>Domicilio o establecimiento permanente:</strong> {{PUBLIC_OPERATOR_ADDRESS}}<br>
+      <strong>Correo electrónico:</strong> {{PUBLIC_CONTACT_EMAIL}}<br>
+      <strong>Datos registrales:</strong> {{PUBLIC_OPERATOR_REGISTRY}}</p>
     </section>
     <section class="card" style="margin-top:18px">
       <h2>Naturaleza del servicio</h2>
@@ -22,9 +25,11 @@
       <p>El usuario es responsable de comprobar los requisitos, plazos y canales oficiales de cada fabricante o distribuidor y de la exactitud de los datos introducidos.</p>
     </section>
     <section class="card" style="margin-top:18px">
-      <h2>Disponibilidad y beta</h2>
+      <h2>Precio y beta</h2>
+      <p>La beta local es gratuita. El plan fundador publicado es 19 €/mes más IVA, sin cobro automático ni permanencia mientras la validación comercial se cierre manualmente.</p>
       <p>La beta puede cambiar, interrumpirse o retirarse. Los datos locales pueden perderse si se borra el navegador o cambia el dispositivo; el usuario debe conservar copias exportadas.</p>
     </section>
+    <p class="muted">Última actualización: {{PUBLIC_LEGAL_DATE}}</p>
   </main>
 </body>
 </html>
