@@ -2,6 +2,7 @@
 """Build a static version of GarantíaLista for GitHub Pages."""
 from datetime import date
 from pathlib import Path
+import json
 import os
 import shutil
 import sys
@@ -51,14 +52,20 @@ def app_relative(html: str) -> str:
 
 
 def public_config() -> dict[str, str]:
-    return {
-        "PUBLIC_CONTACT_EMAIL": os.environ.get("PUBLIC_CONTACT_EMAIL", "").strip(),
-        "PUBLIC_OPERATOR_NAME": os.environ.get("PUBLIC_OPERATOR_NAME", "").strip(),
-        "PUBLIC_OPERATOR_TAX_ID": os.environ.get("PUBLIC_OPERATOR_TAX_ID", "").strip(),
-        "PUBLIC_OPERATOR_ADDRESS": os.environ.get("PUBLIC_OPERATOR_ADDRESS", "").strip(),
-        "PUBLIC_OPERATOR_REGISTRY": os.environ.get("PUBLIC_OPERATOR_REGISTRY", "").strip(),
-        "PUBLIC_LEGAL_DATE": os.environ.get("PUBLIC_LEGAL_DATE", date.today().isoformat()).strip(),
-    }
+    config_path = ROOT / "public-config.json"
+    file_config = {}
+    if config_path.exists():
+        file_config = json.loads(config_path.read_text(encoding="utf-8"))
+    keys = [
+        "PUBLIC_CONTACT_EMAIL",
+        "PUBLIC_OPERATOR_NAME",
+        "PUBLIC_OPERATOR_TAX_ID",
+        "PUBLIC_OPERATOR_ADDRESS",
+        "PUBLIC_OPERATOR_REGISTRY",
+    ]
+    config = {key: (os.environ.get(key) or str(file_config.get(key, ""))).strip() for key in keys}
+    config["PUBLIC_LEGAL_DATE"] = os.environ.get("PUBLIC_LEGAL_DATE", date.today().isoformat()).strip()
+    return config
 
 
 def inject_config(html: str, config: dict[str, str]) -> str:

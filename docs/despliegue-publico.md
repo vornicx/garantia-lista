@@ -9,12 +9,7 @@ Ventaja: coste 0 €, sin backend que operar y suficiente para demo local-first.
 Pasos restantes:
 
 1. Activar Pages en `https://github.com/vornicx/garantia-lista/settings/pages` eligiendo **GitHub Actions** como fuente.
-2. Configurar variables del repo en `Settings → Secrets and variables → Actions → Variables`:
-   - `PUBLIC_CONTACT_EMAIL`
-   - `PUBLIC_OPERATOR_NAME`
-   - `PUBLIC_OPERATOR_TAX_ID`
-   - `PUBLIC_OPERATOR_ADDRESS`
-   - `PUBLIC_OPERATOR_REGISTRY` — por ejemplo, los datos registrales de la sociedad o “no inscrito en Registro Mercantil” si es correcto para el titular.
+2. Completar y commitear `public-config.json` con los datos públicos del titular: email de contacto, nombre/razón social, NIF, domicilio o establecimiento permanente y datos registrales o “no inscrito en Registro Mercantil” si es correcto. Son datos que la ley exige hacer públicos, no secretos.
 3. Reejecutar el workflow **Deploy static site**. El build falla deliberadamente si falta cualquiera de esos datos para no publicar aviso legal incompleto.
 4. Comprobar `/`, `/app/`, `/demo-expediente.zip`, `/aviso-legal.html` y `/privacidad.html` en la URL resultante, prevista como `https://vornicx.github.io/garantia-lista/`.
 
